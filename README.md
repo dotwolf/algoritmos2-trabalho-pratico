@@ -20,7 +20,7 @@ Clone o projeto
 Entre no diretório src do projeto
 
 ```bash
-  cd algoritmos2-trabalho-pratico\src
+  cd src
 ```
 
 Compile (Linux)
@@ -35,4 +35,4 @@ Compile (Windows)
   g++ main.cpp CommandLineInterface.cpp Index.cpp Indexer.cpp QueryProcessor.cpp Serializer.cpp TextProcessor.cpp -o indice.exe
 ```
 
-Abra o executável gerado e use comandos no CMD aberto.
+Abra o executável gerado e use comandos no terminal.

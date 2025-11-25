@@ -28,10 +28,10 @@ void CommandLineInterface::main(int argc, char** argv) {
         std::string diretorio = argv[2];
         std::string arquivoIndice = argv[3];
 
-        // Mostrar caminho absoluto do diretório
+        // mostrar caminho absoluto do diretorio
         std::filesystem::path dirPath = std::filesystem::u8path(diretorio);
 
-        // Verificar existência
+        // verificar existencia
         if (!std::filesystem::exists(dirPath)) {
             std::cerr << "[ERRO] Diretorio nao encontrado: " 
                       << std::filesystem::absolute(dirPath) << "\n";
@@ -46,7 +46,7 @@ void CommandLineInterface::main(int argc, char** argv) {
 
         Index index = indexer.construirDiretorio(diretorio);
 
-        // Mostrar caminho absoluto do arquivo de índice
+        // mostrar caminho absoluto do arquivo de indice
         std::filesystem::path idxPath = arquivoIndice;
         std::cout << "[INFO] Arquivo de indice (absoluto): "
                   << std::filesystem::absolute(idxPath) << "\n";

@@ -4,7 +4,7 @@
 Index::Index() {}
 
 /*
- * Define o diretório base dos arquivos indexados.
+ * Define diretório base dos arquivos indexados.
  */
 void Index::setBaseDirectory(const std::string& dir) {
     baseDirectory = dir;
@@ -25,7 +25,7 @@ int Index::getOrCreateFileId(const std::string& filename) {
         return it->second;  // já existe
     }
 
-    // Caso contrário, cria novo ID
+    // caso nao, cria novo ID
     int newId = (int)idToFile.size();
 
     fileToId[filename] = newId;
@@ -35,14 +35,14 @@ int Index::getOrCreateFileId(const std::string& filename) {
 }
 
 /*
- * Adiciona (palavra, nome_do_arquivo) ao índice invertido.
+ * adiciona (palavra, nome_do_arquivo) ao índice invertido.
  */
 void Index::adicionar(const std::string& palavra, const std::string& nomeArquivo) {
     if (palavra.empty()) return;
 
     int fileId = getOrCreateFileId(nomeArquivo);
 
-    // O std::set já garante ordenação e evita duplicatas
+    // std::set já garante ordenação e evita duplicatas
     invertedIndex[palavra].insert(fileId);
 }
 
@@ -70,9 +70,6 @@ std::string Index::getNomeArquivoPorId(int id) const {
     return idToFile[id];
 }
 
-/*
- * Getters para serialização
- */
 const std::unordered_map<std::string, std::set<int>>& Index::getInvertedIndex() const {
     return invertedIndex;
 }
@@ -98,7 +95,7 @@ void Index::forceInsertInverted(const std::string& palavra, const std::set<int>&
 }
 
 /*
- * Limpa tudo (usado pela desserialização)
+ * Limpa tudo
  */
 void Index::clear() {
     invertedIndex.clear();

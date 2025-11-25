@@ -3,10 +3,6 @@
 #include <iostream>
 #include <cstdint>
 
-/*
- * Funções auxiliares internas
- */
-
 static void escreverString(std::ofstream& out, const std::string& s) {
     uint32_t tamanho = (uint32_t)s.size();
     out.write(reinterpret_cast<const char*>(&tamanho), sizeof(tamanho));
@@ -33,7 +29,7 @@ static int lerInt(std::ifstream& in) {
 }
 
 /*
- * SALVAR O ÍNDICE EM ARQUIVO BINÁRIO
+ *Salva índice em arquivo binário.
  */
 void Serializer::salvar(const Index& index, const std::string& arquivo) {
     std::ofstream out(arquivo, std::ios::binary);
@@ -43,10 +39,10 @@ void Serializer::salvar(const Index& index, const std::string& arquivo) {
     }
 
     try {
-        // (1) Salvar diretório base
+        // salva diretorio base
         escreverString(out, index.getBaseDirectory());
 
-        // (2) Salvar idToFile (lista de arquivos)
+        // salva idToFile
         const auto& idToFile = index.getIdToFileMap();
         uint32_t totalArquivos = (uint32_t)idToFile.size();
         out.write(reinterpret_cast<const char*>(&totalArquivos), sizeof(totalArquivos));
@@ -55,7 +51,7 @@ void Serializer::salvar(const Index& index, const std::string& arquivo) {
             escreverString(out, nome);
         }
 
-        // (3) Salvar índice invertido
+        // salva indice invertido
         const auto& inverted = index.getInvertedIndex();
         uint32_t totalPalavras = (uint32_t)inverted.size();
         out.write(reinterpret_cast<const char*>(&totalPalavras), sizeof(totalPalavras));
@@ -73,12 +69,12 @@ void Serializer::salvar(const Index& index, const std::string& arquivo) {
             }
         }
     } catch (const std::exception& e) {
-        std::cerr << "[ERRO] Excecaoo ao salvar o indice: " << e.what() << "\n";
+        std::cerr << "[ERRO] Excecao ao salvar o indice: " << e.what() << "\n";
     }
 }
 
 /*
- * CARREGAR O ÍNDICE DO ARQUIVO BINÁRIO
+ * Carrega índice do arquivo binário.
  */
 bool Serializer::carregar(const std::string& arquivo, Index& index) {
     std::ifstream in(arquivo, std::ios::binary);
@@ -90,11 +86,11 @@ bool Serializer::carregar(const std::string& arquivo, Index& index) {
     try {
         index.clear();
 
-        // (1) Diretório base
+        // diretório base
         std::string baseDir = lerString(in);
         index.setBaseDirectory(baseDir);
 
-        // (2) Lista idToFile
+        // lista idToFile
         uint32_t totalArquivos = 0;
         in.read(reinterpret_cast<char*>(&totalArquivos), sizeof(totalArquivos));
 
@@ -108,7 +104,7 @@ bool Serializer::carregar(const std::string& arquivo, Index& index) {
             index.forceInsertFileMapping(i, idToFile[i]);
         }
 
-        // (3) Índice invertido
+        // indice invertido
         uint32_t totalPalavras = 0;
         in.read(reinterpret_cast<char*>(&totalPalavras), sizeof(totalPalavras));
 

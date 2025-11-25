@@ -9,11 +9,7 @@ namespace fs = std::filesystem;
 Indexer::Indexer(TextProcessor& p) : processor(p) {}
 
 /*
- * construirDiretorio:
- * - percorre o diretório
- * - para cada .txt, lê conteúdo
- * - processa o texto
- * - alimenta o Index
+ *percorre o diretório, para cada .txt, lê conteúdo, processa o texto, aumenta o Index
  */
 Index Indexer::construirDiretorio(const std::string& caminhoDiretorio) {
     Index index;

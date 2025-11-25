@@ -40,11 +40,9 @@ std::string TextProcessor::normalize(const std::string& texto) {
     return out;
 }
 
+
 /*
- * processar():
- * 1. normaliza 
- * 2. tokeniza por espaços
- * 3. remove stopwords
+ * Normaliza o texto, tokeniza por espaço e remove stopwords.
  */
 std::vector<std::string> TextProcessor::processar(const std::string& texto) {
     std::vector<std::string> palavras;
